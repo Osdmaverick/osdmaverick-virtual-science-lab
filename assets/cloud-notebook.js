@@ -250,7 +250,7 @@
             refreshed++;
           } else preserved++;
         }
-        local.assessment=currentAssessment;
+        local.assessment=local.revision===cloud.revision?currentAssessment:null;
       } else {
         reports.push({id:cloud.client_report_id,classId:cloud.class_id,payload:cloud.payload,revision:cloud.revision,updatedAt:cloud.updated_at,syncState:'synced',assessment:currentAssessment});
         added++;
