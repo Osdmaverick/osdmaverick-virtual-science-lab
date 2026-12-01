@@ -66,6 +66,7 @@
     catch { setStatus('Could not save on this device. Check available browser storage.', true); return false; }
   };
   const safeText = (value, fallback = '') => typeof value === 'string' ? value : fallback;
+  const firstRelation = value => Array.isArray(value) ? value[0] : value;
   const currentPayload = () => ({
     title: $('report-title').value.trim(),
     question: $('report-question').value.trim(),
@@ -238,7 +239,7 @@
     let added=0, refreshed=0, preserved=0;
     for (const cloud of data || []) {
       const local = reports.find(item => item.id === cloud.client_report_id && item.classId === cloud.class_id);
-      const assessment = Array.isArray(cloud.lab_report_assessments) ? cloud.lab_report_assessments[0] : cloud.lab_report_assessments;
+      const assessment = firstRelation(cloud.lab_report_assessments);
       const checkedAssessment = validAssessment(assessment);
       const currentAssessment = checkedAssessment?.reportRevision === cloud.revision ? checkedAssessment : null;
       if (local) {
@@ -274,7 +275,7 @@
         const title=document.createElement('h3');title.textContent=safeText(report.payload.title,'Untitled report');
         const question=document.createElement('p');question.textContent='Question: '+safeText(report.payload.question);
         const evidence=document.createElement('p');evidence.textContent='Evidence: '+safeText(report.payload.evidence,'Not provided');
-        const currentAssessment=report.lab_report_assessments?.[0];
+        const currentAssessment=firstRelation(report.lab_report_assessments);
         if(currentAssessment && currentAssessment.report_revision!==report.revision){
           const stale=document.createElement('p');stale.className='report-meta';stale.textContent='Previous assessment is for an earlier report version. Please review and re-grade.';card.append(stale);
         }
