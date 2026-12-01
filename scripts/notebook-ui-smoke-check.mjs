@@ -19,6 +19,8 @@ assert.match(js,/localStorage/);
 assert.match(js,/const validPayload = payload/,'local and imported reports use the database field schema');
 assert.match(js,/const validReport = item/,'imported report IDs and payloads are validated');
 assert.match(js,/const validAssessment = assessment/,'persisted teacher assessments are validated before rendering');
+assert.match(js,/const firstRelation = value => Array\.isArray\(value\) \? value\[0\] : value/,'one-to-one Supabase relations support object and array response shapes');
+assert.match(js,/const currentAssessment=firstRelation\(report\.lab_report_assessments\)/,'teacher review reads assessments regardless of relation response shape');
 assert.match(js,/reportRevision/,'assessments are tied to the report revision they grade');
 assert.match(js,/earlier report version/,'teachers are warned when an assessment is stale');
 assert.match(js,/assessment:validAssessment\(item\.assessment\)/,'local storage reads rebuild reports with sanitised assessment data');
