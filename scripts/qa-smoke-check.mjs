@@ -540,7 +540,7 @@ try {
   for (const required of ['id="status-heading"', 'id="phases-heading"', 'id="changelog-heading"', 'Available on public site', 'Built in development · not released', 'not yet part of the live release']) {
     if (!roadmap.includes(required)) fail("Phase 17 roadmap transparency", "missing " + required);
   }
-  if (!roadmap.includes('datetime="2026-11-12"')) fail("Phase 17 changelog date", "missing latest update date");
+  if (!roadmap.includes('datetime="2026-12-14"')) fail("Phase 17 changelog date", "missing latest update date");
   for (const unreleased of ['href="student-learning.html"', 'href="student-portfolio.html"', 'href="teacher-dashboard.html"']) {
     if (home.includes(unreleased)) fail("Phase 17 public CTA release accuracy", "homepage links directly to unreleased feature " + unreleased);
   }
